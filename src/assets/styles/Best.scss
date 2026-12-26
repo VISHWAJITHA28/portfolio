@@ -1,0 +1,120 @@
+/* ── best: one project at full size ─────────────────────────────────────
+   Same parts as the statement: slug, display headline, a large body line,
+   then the detail in two columns on hairline rules.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.best {
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--line);
+}
+
+/* The section's name carries the display size; the project under it is a
+   step down, so "Best" is what the eye lands on first. */
+.best-title {
+    margin: 0 0 0 -0.035em;
+}
+
+.best-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin-top: clamp(28px, 5vh, 56px);
+}
+
+.best-name {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.best-meta {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--grey);
+}
+
+.best-summary {
+    margin: clamp(28px, 5vh, 56px) 0 0;
+    max-width: 54ch;
+    font-size: clamp(1.15rem, 2vw, 1.7rem);
+    line-height: 1.42;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.best-points {
+    list-style: none;
+    margin: clamp(40px, 7vh, 80px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 56px);
+}
+
+.best-points li {
+    border-top: 1px solid var(--line);
+    padding: 18px 0 20px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #454545;
+}
+
+.best-points strong {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.best-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: clamp(28px, 4vh, 44px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.best-stack-label {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--grey);
+}
+
+.best-stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.best-stack li {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 17, 0.16);
+    color: var(--ink);
+}
+
+@media (max-width: 760px) {
+    .best-points { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The shared wrap adds its gutters on top of 100% width, which pushes the
+   right-hand edge past the screen. Counted inside here so nothing is clipped. */
+.best .mn-wrap { box-sizing: border-box; }
+
+/* Space between one project and the next; the first sits under the title. */
+.best-item + .best-item {
+    margin-top: clamp(72px, 12vh, 140px);
+}

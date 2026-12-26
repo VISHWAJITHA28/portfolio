@@ -30,6 +30,46 @@
     color: var(--ink);
 }
 
+.statement-body p { margin: 0 0 0.9em; }
+.statement-body p:last-child { margin-bottom: 0; }
+
+/* The three things, set under the body at the same offset and in the
+   section's own ink, rule and weight, so they read as part of it. */
+.statement-pillars {
+    list-style: none;
+    margin: clamp(40px, 7vh, 90px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+}
+
+.statement-pillars li {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+.statement-pillars h3 {
+    margin: 0 0 8px;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.statement-pillars p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
 @media (min-width: 1000px) {
     .statement-body { padding-left: 8%; }
 }
+
+@media (max-width: 760px) {
+    .statement-pillars { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* As in Best.scss: keep the right-hand column inside the screen. */
+.statement .mn-wrap { box-sizing: border-box; }

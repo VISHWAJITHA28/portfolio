@@ -30,6 +30,17 @@
     line-height: 1.05;
 }
 
+.marquee-sub {
+    margin: 12px 0 0;
+    opacity: 0.7;
+}
+
+/* Group name above each row, in the same small label style as the eyebrow,
+   lined up with the heading. */
+.marquee-label {
+    padding: 0 10%;
+}
+
 .marquee-rows {
     display: flex;
     flex-direction: column;
@@ -123,6 +134,7 @@
 
 @media screen and (max-width: 900px) {
     .marquee-head { padding: 0 8%; }
+    .marquee-label { padding: 0 8%; }
 
     .marquee-pill {
         padding: 14px 24px;
@@ -149,6 +161,8 @@
     .marquee-rows {
         padding: 0 10%;
     }
+
+    .marquee-label { padding: 0; }
 
     /* The duplicate half exists only to make the loop seamless. */
     .marquee-track [aria-hidden="true"] { display: none; }

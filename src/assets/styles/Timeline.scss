@@ -361,6 +361,36 @@
     color: #454545;
 }
 
+/* A role with a project spelled out gets a wider panel, so the detail
+   runs in two columns instead of one very tall one. */
+.case-panel--wide.case-panel--wide {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: min(760px, 100%);
+}
+
+.case-panel-project { color: var(--ink); }
+.case-panel-body + .case-panel-project { margin-top: 12px; }
+
+.case-points {
+    margin: 12px 0 0;
+    padding-left: 1.1em;
+    columns: 2;
+    column-gap: 28px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #454545;
+}
+.case-points li {
+    margin-bottom: 8px;
+    break-inside: avoid;
+}
+
+@media (max-width: 860px) {
+    .case-points { columns: 1; }
+}
+
 .case-chips {
     display: flex;
     flex-wrap: wrap;
@@ -429,3 +459,7 @@
 
     .case:hover .case-lid { transform: rotateX(0deg); }
 }
+
+/* As in Best.scss: the shared wrap adds its gutters on top of 100% width,
+   which pushed the right-hand panel past the screen. */
+.hist .mn-wrap { box-sizing: border-box; }
