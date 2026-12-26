@@ -21,6 +21,7 @@ const CERTS = [
     name: "Certified AgentForce Specialist",
     issuer: "Salesforce",
     when: "August 2025",
+    url: "https://sforce.co/verifycert",
   },
 ];
 
@@ -44,7 +45,20 @@ function Education() {
             {CERTS.map((c) => (
               <li className="cert" key={c.name}>
                 <FontAwesomeIcon className="cert-icon" icon={faCertificate} />
-                <span className="cert-name">{c.name}</span>
+                {c.url ? (
+                  <a
+                    className="cert-name cert-link"
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${c.name}, ${c.issuer}: verify this certificate (opens in a new tab)`}
+                  >
+                    {c.name}
+                    <span className="cert-link-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                ) : (
+                  <span className="cert-name">{c.name}</span>
+                )}
                 <span className="cert-meta">
                   {c.issuer} &middot; {c.when}
                 </span>

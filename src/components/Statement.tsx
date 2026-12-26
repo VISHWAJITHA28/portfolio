@@ -10,6 +10,21 @@ import '../assets/styles/Statement.scss';
  * not something the reference does, and it drew attention to the effect
  * instead of the sentence.
  */
+const PILLARS = [
+  {
+    title: "Agentic pipelines",
+    body: "Multi-agent state machines in LangGraph that know when to stop and hand off.",
+  },
+  {
+    title: "Retrieval that cites",
+    body: "RAG grounded in your documents, with every claim traced back to a source.",
+  },
+  {
+    title: "Vision and deployment",
+    body: "Models shipped with the APIs, databases and cloud setup that keep them alive.",
+  },
+];
+
 function Statement() {
   return (
     <section className="statement" id="statement">
@@ -17,15 +32,31 @@ function Statement() {
         <p className="mn-slug statement-slug">What I do</p>
 
         <h2 className="mn-huge statement-head">
-          From prototype<br />to production.
+          Built for the real world, where being wrong matters.
         </h2>
 
-        <p className="statement-body">
-          AI systems built to run in the real world, not just in a notebook.
-          Agentic pipelines, retrieval that cites its sources, and models that
-          say what they do not know, shipped with the infrastructure to keep
-          them running.
-        </p>
+        <div className="statement-body">
+          <p>
+            Most of my work has been in healthcare, where a confident wrong
+            answer is worse than no answer. So I build systems that cite where
+            they got things from, say what they don&rsquo;t know, and keep
+            running after the demo.
+          </p>
+          <p>
+            Healthcare is where the problems found me, not the limit of what I
+            want to build. I&rsquo;ve also shipped scoring models on DeFi data
+            and on-device vision for retail.
+          </p>
+        </div>
+
+        <ul className="statement-pillars">
+          {PILLARS.map((p) => (
+            <li key={p.title}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
