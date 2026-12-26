@@ -5,9 +5,11 @@ import {
   Statement,
   About,
   Timeline,
+  Values,
   Education,
   TechMarquee,
   Project,
+  Best,
   Contact,
   Footer,
 } from "./components";
@@ -35,7 +37,9 @@ function App() {
             <Statement/>
             <TechMarquee/>
             <Project/>
+            <Best/>
             <Timeline/>
+            <Values/>
             <Education/>
             <Contact/>
         </FadeIn>
