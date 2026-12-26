@@ -52,6 +52,9 @@ type Role = {
   body: string;
   /** Pulled out of the prose. These are what people actually scan for. */
   chips: string[];
+  /** Optional detail for a role with a project worth spelling out. */
+  project?: string;
+  points?: string[];
   current?: boolean;
 };
 
@@ -78,7 +81,7 @@ const ROLES: Role[] = [
     company: "Ve Lyra Labs",
     role: "Generative AI Intern",
     when: "Mar 2026 — present",
-    body: "Building an enterprise healthcare AI platform, now scaling into a multi-tenant B2B service: an electronic health record, a diagnostic imaging tool, an agentic clinical research assistant and hospital intelligence dashboards.",
+    body: "Built MedAssist, an agentic clinical research assistant that gives doctors evidence-graded, citation-backed answers in about 30 seconds. It ranks studies by quality and patient fit, verifies every citation before it reaches a doctor, and runs reliably in production on Azure.",
     chips: ["85% less review time", "Cited answers in ~30s", "90% accuracy"],
     current: true,
   },
@@ -191,12 +194,18 @@ function Timeline() {
               id={`case-panel-${r.id}`}
               role="tabpanel"
               aria-labelledby={`case-tab-${r.id}`}
-              className={`case-panel${i === open ? " is-open" : ""}`}
+              className={`case-panel${r.points ? " case-panel--wide" : ""}${i === open ? " is-open" : ""}`}
             >
               <p className="case-panel-when">{r.when}</p>
               <h3 className="case-panel-role">{r.role}</h3>
               <p className="case-panel-co">{r.company}</p>
-              <p className="case-panel-body">{r.body}</p>
+              {r.body && <p className="case-panel-body">{r.body}</p>}
+              {r.project && <p className="case-panel-body case-panel-project">{r.project}</p>}
+              {r.points && (
+                <ul className="case-points">
+                  {r.points.map((pt) => <li key={pt}>{pt}</li>)}
+                </ul>
+              )}
               <ul className="case-chips">
                 {r.chips.map((c) => <li key={c}>{c}</li>)}
               </ul>

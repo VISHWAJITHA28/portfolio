@@ -36,32 +36,44 @@ import '../assets/styles/TechMarquee.scss';
  *     Equal durations would have it visibly outrunning the first.
  */
 
-type Row = { items: string[]; reverse: boolean; seconds: number };
+type Row = { label: string; items: string[]; reverse: boolean; seconds: number };
 
+// One row per group. Durations scale with each row's length so no row
+// visibly outruns another (see SPEED IS TIED TO LENGTH above).
 const ROWS: Row[] = [
-  // Split by width as much as by subject: a row has to be wide enough to hide
-  // its own duplicate, so the long labels are spread across both rows rather
-  // than piled into the AI one.
   {
+    label: "AI and LLMs",
     items: [
-      "Python", "FastAPI", "PostgreSQL",
-      "Docker", "Azure", "LLM Integration",
+      "Generative AI", "Agentic workflows", "LangGraph", "LangChain", "RAG",
+      "Prompt engineering", "Gemini", "LLaMA-3", "LLM integration",
     ],
     reverse: false,
-    seconds: 44,
+    seconds: 64,
   },
   {
+    label: "ML and vision",
     items: [
-      "Gen AI", "Agentic Workflows", "LangGraph", "LangChain",
-      "Prompt Engineering", "RAG", "Gemini",
+      "PyTorch", "TensorFlow Lite", "OpenCV", "scikit-learn",
+      "FAISS", "ChromaDB", "RDKit", "pandas",
     ],
     reverse: true,
-    seconds: 52,
+    seconds: 54,
+  },
+  {
+    label: "Build and ship",
+    items: [
+      "Python", "FastAPI", "PostgreSQL", "Docker",
+      "Azure", "Next.js", "React", "Flask",
+    ],
+    reverse: false,
+    seconds: 50,
   },
 ];
 
-function Track({ items, reverse, seconds }: Row) {
+function Track({ label, items, reverse, seconds }: Row) {
   return (
+    <div className="marquee-group">
+    <p className="marquee-eyebrow marquee-label">{label}</p>
     <div className="marquee-row">
       <div
         className={`marquee-track${reverse ? " marquee-track--reverse" : ""}`}
@@ -85,6 +97,7 @@ function Track({ items, reverse, seconds }: Row) {
         ))}
       </div>
     </div>
+    </div>
   );
 }
 
@@ -93,7 +106,8 @@ function TechMarquee() {
     <section className="marquee-section" id="stack">
       <div className="marquee-head">
         <p className="marquee-eyebrow">The stack</p>
-        <h2>Things I reach for</h2>
+        <h2>What I reach for</h2>
+        <p className="marquee-sub">The tools behind everything on this page.</p>
       </div>
 
       <div className="marquee-rows">
